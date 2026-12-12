@@ -6,13 +6,18 @@ Academic Cybersecurity Project
 import os
 from flask import Flask, render_template, request, jsonify, redirect, url_for, flash
 from flask_wtf.csrf import CSRFProtect, generate_csrf
+from werkzeug.middleware.proxy_fix import ProxyFix
 from cipher import encrypt, decrypt, bruteforce, get_alphabet_mapping, validate_input
 import db
 
 app = Flask(__name__)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 # Secret key for sessions and CSRF
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'caesar-cipher-academic-secret-key-2026')
 app.config['WTF_CSRF_TIME_LIMIT'] = None  # No strict expiration during user session
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+app.config['SESSION_COOKIE_SECURE'] = os.environ.get('RENDER', '').lower() == 'true'
 
 csrf = CSRFProtect(app)
 
@@ -208,6 +213,12 @@ def history_clear():
     return redirect(url_for('index'))
 
 
+@app.route('/health')
+def health_check():
+    """Health check endpoint for hosting providers like Render."""
+    return jsonify({'status': 'ok'}), 200
+
+
 @app.errorhandler(404)
 def not_found_error(error):
     return render_template('base.html', content="<div class='container py-5 text-center text-white'><h2>404 - Page Not Found</h2><p class='text-muted'>The requested page does not exist.</p><a href='/' class='btn btn-primary mt-3'>Return Home</a></div>"), 404
@@ -219,5 +230,7 @@ def internal_error(error):
 
 
 if __name__ == '__main__':
-    # Default local development port 5000
-    app.run(host='127.0.0.1', port=5000, debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
+    host = '0.0.0.0' if 'PORT' in os.environ else '127.0.0.1'
+    app.run(host=host, port=port, debug=debug)

@@ -137,7 +137,19 @@ project 24/
 
 ---
 
-## 5. Automated Unit & Integration Testing
+## 5. Hosting on Render
+
+This repository includes `render.yaml`, `Procfile`, and `gunicorn` in `requirements.txt` for production deployment on Render:
+
+1. Push your latest commit to GitHub (`devarshpatel1912/Caesar-Cipher`).
+2. Sign in at [Render](https://render.com) with your GitHub account.
+3. Click **New +** -> **Blueprint** (or **Web Service**) and select `devarshpatel1912/Caesar-Cipher`.
+4. Render automatically reads `render.yaml` (`pip install -r requirements.txt` and `gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4`) and creates `SECRET_KEY`.
+5. Click **Deploy** to publish the live application.
+
+---
+
+## 6. Automated Unit & Integration Testing
 
 The project includes unit and integration tests covering the algorithm, database, and Flask endpoints:
 
@@ -163,6 +175,6 @@ pytest tests/ -v
 
 ---
 
-## 6. Security & Ethics Statement
+## 7. Security & Ethics Statement
 
 This application was engineered for **academic and laboratory demonstration purposes** in computer science and cybersecurity curricula. Classical ciphers such as the Caesar Cipher are completely unsuited for confidential communications because their key space can be exhausted in microseconds. Modern secure systems rely on mathematically rigorous symmetric algorithms like AES-256 and asymmetric cryptosystems like RSA or ECC.

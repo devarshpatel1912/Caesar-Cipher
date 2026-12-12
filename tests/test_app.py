@@ -89,3 +89,9 @@ def test_history_api_actions(client):
     clear_res = client.post('/history/clear', content_type='application/json')
     assert clear_res.status_code == 200
     assert len(db.get_history_records()) == 0
+
+
+def test_health_endpoint(client):
+    res = client.get('/health')
+    assert res.status_code == 200
+    assert res.get_json() == {'status': 'ok'}

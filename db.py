@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from datetime import datetime
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_DIR = os.path.join(BASE_DIR, "database")
+DB_DIR = os.environ.get("DATABASE_DIR", os.path.join(BASE_DIR, "database"))
 DB_PATH = os.path.join(DB_DIR, "history.db")
 
 
@@ -17,7 +17,7 @@ DB_PATH = os.path.join(DB_DIR, "history.db")
 def get_db_connection():
     """Create and yield a configured SQLite database connection, ensuring it is closed."""
     os.makedirs(DB_DIR, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=15.0)
     conn.row_factory = sqlite3.Row
     try:
         yield conn
