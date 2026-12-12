@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="heroBlueNeon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" />
+      <stop offset="50%" stop-color="#3478FF" />
+      <stop offset="100%" stop-color="#792EFF" />
+    </linearGradient>
+
+    <linearGradient id="lockBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a5bd7" />
+      <stop offset="50%" stop-color="#1d3f9e" />
+      <stop offset="100%" stop-color="#0f215a" />
+    </linearGradient>
+
+    <linearGradient id="lockShackleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" />
+      <stop offset="100%" stop-color="#3478FF" />
+    </linearGradient>
+
+    <radialGradient id="haloGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3478FF" stop-opacity="0.45" />
+      <stop offset="45%" stop-color="#792EFF" stop-opacity="0.25" />
+      <stop offset="80%" stop-color="#00F0FF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#080D20" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Glowing Filters -->
+    <filter id="glowHigh" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="glowIntense" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur1" />
+      <feGaussianBlur stdDeviation="4" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ambient Background Glow -->
+  <circle cx="270" cy="190" r="185" fill="url(#haloGlow)" />
+
+  <!-- Outer Orbital Energy Rings -->
+  <ellipse cx="270" cy="190" rx="250" ry="85" fill="none" stroke="#3478FF" stroke-width="1.8" stroke-opacity="0.4" transform="rotate(-15 270 190)" />
+  <ellipse cx="270" cy="190" rx="230" ry="75" fill="none" stroke="#00F0FF" stroke-width="1.2" stroke-opacity="0.6" stroke-dasharray="10 20" transform="rotate(-15 270 190)" filter="url(#glowHigh)" />
+  <ellipse cx="270" cy="190" rx="210" ry="60" fill="none" stroke="#792EFF" stroke-width="2" stroke-opacity="0.5" transform="rotate(12 270 190)" />
+
+  <!-- Main Caesar Cipher Wheel -->
+  <g transform="translate(270, 190)">
+    <!-- Outer Wheel Shadow & Base -->
+    <circle cx="0" cy="0" r="142" fill="#0c1435" stroke="url(#heroBlueNeon)" stroke-width="3" filter="url(#glowHigh)" />
+    <circle cx="0" cy="0" r="132" fill="none" stroke="#3478FF" stroke-width="1.5" stroke-opacity="0.8" />
+    <circle cx="0" cy="0" r="102" fill="#080e26" stroke="#00F0FF" stroke-width="2.2" stroke-opacity="0.9" filter="url(#glowHigh)" />
+
+    <!-- Alphabet Ticks on Outer Wheel -->
+    <g stroke="#3478FF" stroke-width="1" stroke-opacity="0.6">
+      <line x1="0" y1="-142" x2="0" y2="-132" />
+      <line x1="0" y1="142" x2="0" y2="132" />
+      <line x1="-142" y1="0" x2="-132" y2="0" />
+      <line x1="142" y1="0" x2="132" y2="0" />
+    </g>
+
+    <!-- Cipher Wheel Alphabet Letters -->
+    <g font-family="'JetBrains Mono', 'Segoe UI', monospace" font-size="14" font-weight="800" fill="#c7d2fe" text-anchor="middle" dominant-baseline="central">
+      <text transform="rotate(-75) translate(0,-117)">E</text>
+      <text transform="rotate(-60) translate(0,-117)">W</text>
+      <text transform="rotate(-45) translate(0,-117)">Y</text>
+      <text transform="rotate(-30) translate(0,-117)">Z</text>
+      <text transform="rotate(-15) translate(0,-117)" fill="#00F0FF" filter="url(#glowHigh)">A</text>
+      <text transform="rotate(0) translate(0,-117)" fill="#00F0FF" filter="url(#glowHigh)">B</text>
+      <text transform="rotate(15) translate(0,-117)" fill="#00F0FF" filter="url(#glowHigh)">C</text>
+      <text transform="rotate(30) translate(0,-117)">D</text>
+      <text transform="rotate(45) translate(0,-117)">E</text>
+      <text transform="rotate(60) translate(0,-117)">F</text>
+      <text transform="rotate(75) translate(0,-117)">K</text>
+      <text transform="rotate(90) translate(0,-117)">H</text>
+      <text transform="rotate(105) translate(0,-117)">J</text>
+      <text transform="rotate(120) translate(0,-117)">R</text>
+      <text transform="rotate(135) translate(0,-117)">S</text>
+      <text transform="rotate(150) translate(0,-117)">T</text>
+      <text transform="rotate(165) translate(0,-117)">U</text>
+      <text transform="rotate(180) translate(0,-117)">V</text>
+      <text transform="rotate(195) translate(0,-117)">W</text>
+      <text transform="rotate(210) translate(0,-117)">X</text>
+      <text transform="rotate(225) translate(0,-117)">Y</text>
+      <text transform="rotate(240) translate(0,-117)">Z</text>
+      <text transform="rotate(255) translate(0,-117)">M</text>
+      <text transform="rotate(270) translate(0,-117)">N</text>
+    </g>
+
+    <!-- Concentric Inner Glowing Circle -->
+    <circle cx="0" cy="0" r="78" fill="#0f1d4a" fill-opacity="0.8" stroke="url(#heroBlueNeon)" stroke-width="2.5" filter="url(#glowHigh)" />
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#00F0FF" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="6 4" />
+
+    <!-- Padlock Shackle -->
+    <path d="M -26 -10 L -26 -38 C -26 -56 26 -56 26 -38 L 26 -10" fill="none" stroke="url(#lockShackleGrad)" stroke-width="11" stroke-linecap="round" filter="url(#glowHigh)" />
+
+    <!-- Padlock Body -->
+    <rect x="-42" y="-12" width="84" height="70" rx="14" fill="url(#lockBodyGrad)" stroke="#00F0FF" stroke-width="2.5" filter="url(#glowIntense)" />
+    
+    <!-- Lock Body Inner Highlight -->
+    <rect x="-38" y="-8" width="76" height="30" rx="10" fill="none" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.6" />
+
+    <!-- Keyhole -->
+    <circle cx="0" cy="15" r="7.5" fill="#080D20" stroke="#00F0FF" stroke-width="1.8" />
+    <polygon points="-4,18 4,18 6,36 -6,36" fill="#080D20" stroke="#00F0FF" stroke-width="1.5" />
+    
+    <!-- Center Keyhole Light Sparkle -->
+    <circle cx="0" cy="15" r="2.5" fill="#00F0FF" filter="url(#glowHigh)" />
+  </g>
+
+  <!-- Glowing Accent Dots / Cryptographic Floating Symbols -->
+  <text x="75" y="80" font-family="'JetBrains Mono', monospace" font-size="28" font-weight="900" fill="#3478FF" fill-opacity="0.18">B</text>
+  <text x="145" y="160" font-family="'JetBrains Mono', monospace" font-size="24" font-weight="900" fill="#792EFF" fill-opacity="0.22">Y</text>
+  <text x="210" y="70" font-family="'JetBrains Mono', monospace" font-size="26" font-weight="900" fill="#00F0FF" fill-opacity="0.15">D</text>
+  <text x="460" y="110" font-family="'JetBrains Mono', monospace" font-size="30" font-weight="900" fill="#3478FF" fill-opacity="0.25">E</text>
+  <text x="495" y="210" font-family="'JetBrains Mono', monospace" font-size="28" font-weight="900" fill="#792EFF" fill-opacity="0.22">H</text>
+  <text x="420" y="320" font-family="'JetBrains Mono', monospace" font-size="24" font-weight="900" fill="#00F0FF" fill-opacity="0.18">X</text>
+</svg>

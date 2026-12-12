@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+
+{% block title %}Caesar Cipher | Encrypt and Decrypt Your Message with a Simple Shift!{% endblock %}
+
+{% block content %}
+<!-- ========================================================================
+     Hero Section: Logo + Title + Subtitle
+     ======================================================================== -->
+<section class="hero-section">
+  <div class="hero-brand-lockup">
+    <img src="{{ url_for('static', filename='images/app-logo-transparent.png') }}" 
+         alt="Caesar Cipher Logo" 
+         class="hero-emblem-logo">
+    <div class="hero-text-content">
+      <h1 class="hero-title">Caesar <span class="gradient-word">Cipher</span></h1>
+      <p class="hero-subtitle">Encrypt and Decrypt Your Message with a Simple Shift!</p>
+    </div>
+  </div>
+  <!-- Right side spacer lets the wallpaper's glowing cipher lock shine through -->
+  <div class="hero-spacer-right" aria-hidden="true"></div>
+</section>
+
+<!-- ========================================================================
+     Main Encryption / Decryption Card
+     ======================================================================== -->
+<section class="cipher-card">
+  
+  <!-- Mode Switcher (Encrypt / Decrypt) -->
+  <div class="mode-toggle-container">
+    <div class="mode-toggle-wrapper">
+      <button type="button" class="mode-tab-btn active" id="mode-encrypt-tab">
+        <i class="fas fa-lock"></i> Encrypt
+      </button>
+      <button type="button" class="mode-tab-btn" id="mode-decrypt-tab">
+        <i class="fas fa-unlock"></i> Decrypt
+      </button>
+    </div>
+    <input type="hidden" id="current-mode-input" value="encrypt">
+  </div>
+
+  <!-- Form Grid (Message Input + Shift Controls) -->
+  <form id="cipher-form" action="{{ url_for('handle_encrypt') }}" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    
+    <div class="cipher-form-grid">
+      
+      <!-- Left Column: Message Input -->
+      <div class="textarea-container">
+        <label for="message-input" class="form-label-custom">
+          <i class="fas fa-comment-alt"></i> Your Message
+        </label>
+        
+        <div class="textarea-wrapper">
+          <textarea id="message-input" 
+                    name="message" 
+                    class="cipher-textarea" 
+                    placeholder="Enter your message here..." 
+                    maxlength="500" 
+                    required></textarea>
+          <span class="char-counter" id="char-counter">0 / 500</span>
+        </div>
+      </div>
+
+      <!-- Right Column: Shift Key Control -->
+      <div class="shift-control-box">
+        <div class="shift-header-row">
+          <label for="shift-slider" class="form-label-custom">
+            <i class="fas fa-wrench"></i> Shift Key:
+          </label>
+          <span class="shift-badge-val" id="shift-badge-val">3</span>
+        </div>
+
+        <!-- Range Slider -->
+        <div class="slider-container">
+          <input type="range" 
+                 id="shift-slider" 
+                 name="shift" 
+                 class="cipher-range-slider" 
+                 min="1" 
+                 max="25" 
+                 value="3" 
+                 style="--slider-percent: 8.3%;">
+          <div class="slider-labels-row">
+            <span>1</span>
+            <span>25</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Action Button -->
+    <div class="action-button-container">
+      <button type="submit" class="main-action-btn" id="main-action-button">
+        <i class="fas fa-bolt" id="action-button-icon"></i>
+        <span id="action-button-text">Encrypt Message</span>
+      </button>
+    </div>
+  </form>
+
+  <!-- Compact Result Output Strip -->
+  <div class="output-strip" id="output-section" style="{% if not result_data %}display: none;{% endif %}">
+    <div class="output-strip-left">
+      <span class="output-label">Result:</span>
+      <span class="output-text" id="output-display">{% if result_data %}{{ result_data.result_message }}{% endif %}</span>
+    </div>
+    <div class="output-strip-actions">
+      <button type="button" class="strip-btn" id="copy-output-btn" title="Copy result"><i class="fas fa-copy"></i> Copy</button>
+      <button type="button" class="strip-btn" id="swap-output-btn" title="Swap to input"><i class="fas fa-exchange-alt"></i> Swap</button>
+      <button type="button" class="strip-btn" id="download-output-btn" title="Download text"><i class="fas fa-download"></i> TXT</button>
+      <button type="button" class="strip-btn" id="clear-output-btn" title="Close"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ========================================================================
+     Three Bottom Connected Cards (Alphabet Shift, How It Works, Session History)
+     ======================================================================== -->
+<section class="bottom-cards-grid">
+  
+  <!-- Card 1: Alphabet Shift Visualization -->
+  <div class="mini-card">
+    <div class="mini-card-header">
+      <div class="mini-card-title-group">
+        <div class="icon-badge-pill">Aa</div>
+        <h2 class="mini-card-heading">Alphabet Shift</h2>
+      </div>
+    </div>
+
+    <div class="alphabet-viz-scroll-wrapper">
+      <!-- Original Row -->
+      <div class="alphabet-row" id="alphabet-original-row">
+        {% for pair in initial_alphabet.pairs_upper[:13] %}
+          <div class="letter-pill letter-pill-original">{{ pair.original }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Arrow Indicator -->
+      <div class="letter-shift-arrow-indicator">
+        <i class="fas fa-angle-double-down"></i>
+      </div>
+
+      <!-- Shifted Row -->
+      <div class="alphabet-row" id="alphabet-shifted-row">
+        {% for pair in initial_alphabet.pairs_upper[:13] %}
+          <div class="letter-pill letter-pill-shifted">{{ pair.shifted }}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <p class="viz-explanatory-text" id="alphabet-explanatory-text">
+      Each letter is shifted by 3 positions forward.
+    </p>
+  </div>
+
+  <!-- Card 2: How It Works? Live Flow -->
+  <div class="mini-card">
+    <div class="mini-card-header">
+      <div class="mini-card-title-group">
+        <div class="icon-badge-pill"><i class="fas fa-cog"></i></div>
+        <h2 class="mini-card-heading">How It Works?</h2>
+      </div>
+    </div>
+
+    <div class="how-it-works-flow">
+      <!-- Plaintext Node -->
+      <div class="step-node-box">
+        <div class="step-box-bubble" id="how-plaintext">HELLO</div>
+        <span class="step-node-label">Plaintext</span>
+      </div>
+
+      <div class="flow-connector-arrow">
+        <i class="fas fa-arrow-right"></i>
+      </div>
+
+      <!-- Shift Node -->
+      <div class="step-node-box">
+        <div class="step-box-bubble step-shift" id="how-shift">+3</div>
+        <span class="step-node-label">Shift</span>
+      </div>
+
+      <div class="flow-connector-arrow">
+        <i class="fas fa-arrow-right"></i>
+      </div>
+
+      <!-- Ciphertext Node -->
+      <div class="step-node-box">
+        <div class="step-box-bubble" id="how-ciphertext">KHOOR</div>
+        <span class="step-node-label">Ciphertext</span>
+      </div>
+    </div>
+
+    <div class="how-it-works-spacer"></div>
+  </div>
+
+  <!-- Card 3: Session History -->
+  <div class="mini-card">
+    <div class="mini-card-header">
+      <div class="mini-card-title-group">
+        <div class="icon-badge-pill"><i class="fas fa-history"></i></div>
+        <h2 class="mini-card-heading">Session History</h2>
+      </div>
+      <button type="button" class="mini-clear-btn" id="mini-clear-history-btn" title="Clear all recent history">
+        <i class="fas fa-trash-alt"></i> Clear History
+      </button>
+    </div>
+
+    <div class="session-history-list" id="session-history-list">
+      {% if recent_history %}
+        {% for item in recent_history[:2] %}
+          <div class="session-item" style="cursor: pointer;" onclick="document.getElementById('message-input').value = '{{ item.original_message | e }}';">
+            <div class="session-left">
+              <div class="session-arrow-badge {{ item.operation_type }}">
+                <i class="fas {% if item.operation_type == 'encrypt' %}fa-arrow-up{% else %}fa-arrow-down{% endif %}"></i>
+              </div>
+              <div>
+                <div class="session-text-snippet" title="{{ item.original_message }} → {{ item.result_message }}">
+                  {{ item.original_message }} &rarr; {{ item.result_message }}
+                </div>
+                <div class="session-meta-sub">
+                  {{ item.operation_type | capitalize }} &bull; Key: {{ item.shift_key }}
+                </div>
+              </div>
+            </div>
+            <div class="session-time">{{ item.time_display }}</div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="session-item" style="cursor: pointer;">
+          <div class="session-left">
+            <div class="session-arrow-badge encrypt">
+              <i class="fas fa-arrow-up"></i>
+            </div>
+            <div>
+              <div class="session-text-snippet">HELLO &rarr; KHOOR</div>
+              <div class="session-meta-sub">Encrypted &bull; Key: 3</div>
+            </div>
+          </div>
+          <div class="session-time">14:30</div>
+        </div>
+        <div class="session-item" style="cursor: pointer;">
+          <div class="session-left">
+            <div class="session-arrow-badge decrypt">
+              <i class="fas fa-arrow-down"></i>
+            </div>
+            <div>
+              <div class="session-text-snippet">KHOOR &rarr; HELLO</div>
+              <div class="session-meta-sub">Decrypted &bull; Key: 3</div>
+            </div>
+          </div>
+          <div class="session-time">14:28</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+</section>
+
+<!-- ========================================================================
+     Bottom Information Banner
+     ======================================================================== -->
+<section class="bottom-info-banner">
+  <div class="info-banner-content">
+    <div class="info-banner-icon">
+      <i class="fas fa-info"></i>
+    </div>
+    <span>
+      Caesar Cipher is a classical encryption technique. It is not secure for real-world use, but great for learning cryptography!
+    </span>
+  </div>
+  <div class="info-decorative-stripes" aria-hidden="true">
+    <div class="stripe-bar"></div>
+    <div class="stripe-bar"></div>
+    <div class="stripe-bar"></div>
+  </div>
+</section>
+
+{% endblock %}

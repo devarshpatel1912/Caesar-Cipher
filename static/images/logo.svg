@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3478FF" />
+      <stop offset="50%" stop-color="#792EFF" />
+      <stop offset="100%" stop-color="#00F0FF" />
+    </linearGradient>
+    <linearGradient id="glowRing" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#792EFF" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#3478FF" stop-opacity="0.8" />
+    </linearGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Outer Ring with Dashes/Ticks -->
+  <circle cx="100" cy="100" r="92" fill="none" stroke="url(#logoGrad)" stroke-width="3" filter="url(#neonGlow)" />
+  <circle cx="100" cy="100" r="84" fill="#0b112c" fill-opacity="0.7" stroke="url(#glowRing)" stroke-width="1.5" stroke-dasharray="4 4" />
+  
+  <!-- Outer Wheel Alphabet Ring -->
+  <!-- Letters distributed evenly around circle -->
+  <g font-family="'JetBrains Mono', 'Courier New', monospace" font-size="9" font-weight="700" fill="#a5b4fc" text-anchor="middle" dominant-baseline="central">
+    <!-- 26 letters rotated -->
+    <text transform="translate(100,100) rotate(0) translate(0,-74)">A</text>
+    <text transform="translate(100,100) rotate(13.85) translate(0,-74)">B</text>
+    <text transform="translate(100,100) rotate(27.69) translate(0,-74)">C</text>
+    <text transform="translate(100,100) rotate(41.54) translate(0,-74)">D</text>
+    <text transform="translate(100,100) rotate(55.38) translate(0,-74)">E</text>
+    <text transform="translate(100,100) rotate(69.23) translate(0,-74)">F</text>
+    <text transform="translate(100,100) rotate(83.08) translate(0,-74)">G</text>
+    <text transform="translate(100,100) rotate(96.92) translate(0,-74)">H</text>
+    <text transform="translate(100,100) rotate(110.77) translate(0,-74)">I</text>
+    <text transform="translate(100,100) rotate(124.62) translate(0,-74)">J</text>
+    <text transform="translate(100,100) rotate(138.46) translate(0,-74)">K</text>
+    <text transform="translate(100,100) rotate(152.31) translate(0,-74)">L</text>
+    <text transform="translate(100,100) rotate(166.15) translate(0,-74)">M</text>
+    <text transform="translate(100,100) rotate(180) translate(0,-74)">N</text>
+    <text transform="translate(100,100) rotate(193.85) translate(0,-74)">O</text>
+    <text transform="translate(100,100) rotate(207.69) translate(0,-74)">P</text>
+    <text transform="translate(100,100) rotate(221.54) translate(0,-74)">Q</text>
+    <text transform="translate(100,100) rotate(235.38) translate(0,-74)">R</text>
+    <text transform="translate(100,100) rotate(249.23) translate(0,-74)">S</text>
+    <text transform="translate(100,100) rotate(263.08) translate(0,-74)">T</text>
+    <text transform="translate(100,100) rotate(276.92) translate(0,-74)">U</text>
+    <text transform="translate(100,100) rotate(290.77) translate(0,-74)">V</text>
+    <text transform="translate(100,100) rotate(304.62) translate(0,-74)">W</text>
+    <text transform="translate(100,100) rotate(318.46) translate(0,-74)">X</text>
+    <text transform="translate(100,100) rotate(332.31) translate(0,-74)">Y</text>
+    <text transform="translate(100,100) rotate(346.15) translate(0,-74)">Z</text>
+  </g>
+
+  <!-- Inner Middle Ring -->
+  <circle cx="100" cy="100" r="63" fill="none" stroke="url(#logoGrad)" stroke-width="1.8" />
+  
+  <!-- Shifted Inner Alphabet (Shift +3: D, E, F ...) -->
+  <g font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="#38bdf8" text-anchor="middle" dominant-baseline="central">
+    <text transform="translate(100,100) rotate(0) translate(0,-53)">D</text>
+    <text transform="translate(100,100) rotate(27.69) translate(0,-53)">F</text>
+    <text transform="translate(100,100) rotate(55.38) translate(0,-53)">H</text>
+    <text transform="translate(100,100) rotate(83.08) translate(0,-53)">J</text>
+    <text transform="translate(100,100) rotate(110.77) translate(0,-53)">L</text>
+    <text transform="translate(100,100) rotate(138.46) translate(0,-53)">N</text>
+    <text transform="translate(100,100) rotate(166.15) translate(0,-53)">P</text>
+    <text transform="translate(100,100) rotate(193.85) translate(0,-53)">R</text>
+    <text transform="translate(100,100) rotate(221.54) translate(0,-53)">T</text>
+    <text transform="translate(100,100) rotate(249.23) translate(0,-53)">V</text>
+    <text transform="translate(100,100) rotate(276.92) translate(0,-53)">X</text>
+    <text transform="translate(100,100) rotate(304.62) translate(0,-53)">Z</text>
+    <text transform="translate(100,100) rotate(332.31) translate(0,-53)">B</text>
+  </g>
+
+  <!-- Center Core Circle -->
+  <circle cx="100" cy="100" r="42" fill="#080d20" stroke="url(#logoGrad)" stroke-width="2.5" filter="url(#neonGlow)" />
+  
+  <!-- Central 'C' Letter -->
+  <text x="100" y="102" font-family="'Outfit', 'Inter', -apple-system, sans-serif" font-size="44" font-weight="900" fill="url(#logoGrad)" text-anchor="middle" dominant-baseline="central" filter="url(#neonGlow)">C</text>
+  
+  <!-- Subtle Center Accent Arc -->
+  <path d="M 85 70 A 32 32 0 0 1 115 70" fill="none" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+</svg>

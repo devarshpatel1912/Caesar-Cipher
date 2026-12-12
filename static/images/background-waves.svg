@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="100%" height="100%" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#792EFF" stop-opacity="0.12" />
+      <stop offset="50%" stop-color="#3478FF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#080D20" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="waveGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.08" />
+      <stop offset="60%" stop-color="#792EFF" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#080D20" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="cornerGlow" cx="0%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#792EFF" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#080D20" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="topRightGlow" cx="85%" cy="15%" r="50%">
+      <stop offset="0%" stop-color="#3478FF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#080D20" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Dark Base -->
+  <rect width="1440" height="900" fill="#080D20" />
+  <rect width="1440" height="900" fill="url(#cornerGlow)" />
+  <rect width="1440" height="900" fill="url(#topRightGlow)" />
+
+  <!-- Flowing Abstract Cyber Waves -->
+  <path d="M -100 250 C 300 80, 500 450, 900 200 C 1200 20, 1400 350, 1600 180 L 1600 0 L -100 0 Z" fill="url(#waveGrad1)" />
+  <path d="M -100 600 C 250 400, 600 750, 1050 480 C 1300 320, 1480 600, 1600 420 L 1600 900 L -100 900 Z" fill="url(#waveGrad2)" />
+  
+  <!-- Subtle cryptographic grid line accents -->
+  <line x1="0" y1="220" x2="1440" y2="220" stroke="#3478FF" stroke-opacity="0.05" stroke-dasharray="4 8" />
+  <line x1="0" y1="580" x2="1440" y2="580" stroke="#792EFF" stroke-opacity="0.04" stroke-dasharray="6 12" />
+
+  <!-- Faint Background Ambient Characters -->
+  <g font-family="'JetBrains Mono', monospace" font-size="28" font-weight="900" fill="#c7d2fe" fill-opacity="0.035">
+    <text x="120" y="180">01000011</text>
+    <text x="280" y="320">A</text>
+    <text x="440" y="190">E(x)=(x+k)%26</text>
+    <text x="750" y="140">D(x)=(x-k)%26</text>
+    <text x="960" y="280">X</text>
+    <text x="1250" y="160">K</text>
+    <text x="150" y="720">Ω</text>
+    <text x="480" y="820">MOD 26</text>
+    <text x="820" y="760">Z</text>
+    <text x="1100" y="840">ROT3</text>
+    <text x="1320" y="680">Ψ</text>
+  </g>
+</svg>
